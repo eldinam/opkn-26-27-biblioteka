@@ -1,4 +1,4 @@
-// Zanimljivosti o knjigama i bibliotekama. Modul izvozi niz stringova.
+// Zanimljivosti o knjigama i bibliotekama. Niz čita samo model (models/zanimljivost.js).
 const zanimljivosti = [
   "Gazi Husrev-begova biblioteka u Sarajevu osnovana je 1537. godine.",
   "Riječ „biblioteka“ dolazi od grčkih riječi biblion (knjiga) i theke (spremište).",

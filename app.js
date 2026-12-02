@@ -1,19 +1,18 @@
-var createError = require("http-errors");
 var express = require("express");
 var path = require("path");
 var cookieParser = require("cookie-parser");
 var logger = require("morgan");
 
+// Rute (routes/) pozivaju kontrolere (controllers/), kontroleri pozivaju modele (models/)
 const indexRouter = require("./routes/index");
-const usersRouter = require("./routes/users");
-const knjigeRouter = require("./routes/knjige"); // JSON (API)
-const knjigeStraniceRouter = require("./routes/knjigeStranice"); // HTML stranice
+const knjigeRouter = require("./routes/knjige"); // HTML stranice
+const apiKnjigeRouter = require("./routes/apiKnjige"); // JSON (API)
 
 var app = express();
 
 // view engine setup
 app.set("views", path.join(__dirname, "views"));
-+app.set("view engine", "ejs");
+app.set("view engine", "ejs");
 
 app.use(logger("dev"));
 app.use(express.json());
@@ -22,24 +21,31 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", indexRouter);
-app.use("/users", usersRouter);
-app.use("/api/knjige", knjigeRouter); // podaci za programe: JSON
-app.use("/knjige", knjigeStraniceRouter); // stranice za ljude: HTML
+app.use("/knjige", knjigeRouter); // stranice za ljude: HTML
+app.use("/api/knjige", apiKnjigeRouter); // podaci za programe: JSON
 
-// catch 404 and forward to error handler
-app.use(function (req, res, next) {
-  next(createError(404));
+// 404: nijedna ruta iznad nije odgovorila na ovu adresu
+app.use(function (req, res) {
+  res.status(404).render("404", {
+    naslov: "Stranica ne postoji",
+    adresa: req.originalUrl,
+  });
 });
 
-// error handler
+// Greška: ovdje stiže sve što kontroler pošalje sa next(greska)
 app.use(function (err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get("env") === "development" ? err : {};
+  const status = err.status || 500;
+  let detalji = null;
+  if (req.app.get("env") === "development") {
+    detalji = err.stack; // detalji samo dok razvijamo, nikad korisniku
+  }
 
-  // render the error page
-  res.status(err.status || 500);
-  res.render("error");
+  res.status(status).render("greska", {
+    naslov: "Greška",
+    status: status,
+    poruka: err.message,
+    detalji: detalji,
+  });
 });
 
 module.exports = app;

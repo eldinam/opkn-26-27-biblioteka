@@ -7,34 +7,29 @@ Kroz semestar gradimo web aplikaciju za biblioteku u Node.js-u sa Express-om i E
 
 ```bash
 npm install
-npm start
+npm run dev
 ```
 
-Aplikacija radi na http://localhost:3000
+Aplikacija radi na http://localhost:3000. `npm run dev` restartuje server kada sačuvate fajl.
 
 ## Stanje po sedmicama
 
-Svaka sedmica ima dva taga:
+Nakon roka za zadatak, kod sa rješenjem dobije tag (`v01`, `v02`, `v03`, `v04_v05`, ...). Taj tag je polazna tačka za sljedeće vježbe.
 
-| Tag | Šta sadrži |
-|---|---|
-| `vNN-cas` | kod sa termina NN (ono što smo radili zajedno) |
-| `vNN` | kod sa rješenjem zadatka, polazna tačka za sedmicu NN+1 |
-
-Spisak svih tagova: kartica **Tags** na GitHub-u.
+Spisak svih tagova: kartica **Tags** na GitHub-u. Materijali za svaku sedmicu su u folderu `materijali/`.
 
 ## Ako vam projekat ne radi ili ste propustili termin
 
-1. Na GitHub-u: **Tags**, izaberite tag prethodne sedmice (npr. `v05`), **Download ZIP**
+1. Na GitHub-u: **Tags**, izaberite posljednji tag, **Download ZIP**
 2. Raspakujte, otvorite folder u VS Code-u
-3. U terminalu: `npm install`, pa `npm start`
+3. U terminalu: `npm install`, pa `npm run dev`
 
 Sa Git-om:
 
 ```bash
 git clone https://github.com/eldinam/opkn-26-27-biblioteka.git
 cd opkn-26-27-biblioteka
-git switch -c moj-rad v05
+git switch -c moj-rad v04_v05
 npm install
 ```
 
@@ -43,17 +38,13 @@ npm install
 | Sedmica | Tema |
 |---|---|
 | V_01 | Kako radi web i prvi Node.js projekat |
-| V_02 | Node.js iznutra: moduli, npm i server bez Express-a |
-| V_03 | Express rute: zahtjev, parametri i odgovor |
-| V_04 | EJS šabloni i dijelovi stranice |
-| V_05 | Organizacija koda: MVC |
-| V_06 | Forme i POST: dodavanje knjige |
-| V_07 | Izmjena, brisanje i validacija |
-| V_08 | Baza podataka: SQLite ili PostgreSQL |
-| V_09 | CRUD nad bazom i sigurni upiti |
-| V_10 | Relacije, pretraga i sortiranje |
-| V_11 | Kolačići, sesije i prijava korisnika |
-| V_12 | Autorizacija, uloge i zaduživanje knjiga |
-| V_13 | Upload slika, JSON API i fetch |
-| V_14 | Sigurnost, konfiguracija i Git |
+| V_02 | Struktura projekta i moduli |
+| V_03 | Rute |
+| V_04 | EJS šabloni i dijelovi stranice (dva termina) |
+| V_05 | MVC: ko je za šta zadužen u kodu |
+| V_06 | Baza podataka |
+| V_07 | Forme i validacija nad bazom |
+| V_08 | Veze među tabelama, pretraga i filteri |
+| V_09 | Login: autentifikacija i autorizacija |
+| V_10 | Upload slika, JSON API i fetch |
 | V_15 | Odbrana projekata |

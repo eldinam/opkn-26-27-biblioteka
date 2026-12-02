@@ -1,0 +1,12 @@
+<%- include("partials/zaglavlje") %>
+
+<h1>Greška <%= status %></h1>
+<p>Nešto nije u redu na serveru: <strong><%= poruka %></strong></p>
+<p><a href="/">← Nazad na početnu</a></p>
+
+<%# Detalji (stack) se vide samo dok razvijamo aplikaciju, nikad korisniku %>
+<% if (detalji) { %>
+  <pre class="detalji"><%= detalji %></pre>
+<% } %>
+
+<%- include("partials/podnozje") %>

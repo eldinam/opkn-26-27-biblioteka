@@ -15,4 +15,33 @@
   <p><%= zanimljivost %></p>
 </section>
 
+<section class="kartica">
+  <h2>Stranice</h2>
+  <ul class="linkovi">
+    <li><a href="/knjige">/knjige</a> sve knjige</li>
+    <li><a href="/knjige/2">/knjige/2</a> jedna knjiga</li>
+    <li><a href="/knjige/99">/knjige/99</a> knjiga ne postoji (404)</li>
+    <li><a href="/knjige/statistika">/knjige/statistika</a> broj knjiga po žanru</li>
+    <li><a href="/nepostojeca-adresa">/nepostojeca-adresa</a> stranica ne postoji (404)</li>
+  </ul>
+</section>
+
+<section class="kartica">
+  <h2>API (JSON)</h2>
+  <ul class="linkovi">
+    <li><a href="/api/knjige">/api/knjige</a> sve knjige</li>
+    <li><a href="/api/knjige?od=1950&do=1970">/api/knjige?od=1950&amp;do=1970</a> knjige iz perioda</li>
+    <li><a href="/api/knjige?od=abc">/api/knjige?od=abc</a> pogrešan parametar (400)</li>
+    <li><a href="/api/knjige/3">/api/knjige/3</a> jedna knjiga</li>
+    <li><a href="/api/knjige/99">/api/knjige/99</a> knjiga ne postoji (404)</li>
+    <li><a href="/api/knjige/broj">/api/knjige/broj</a> broj knjiga</li>
+    <li><a href="/api/knjige/nasumicna">/api/knjige/nasumicna</a> nasumična knjiga</li>
+    <li><a href="/api/knjige/nasumicna/3">/api/knjige/nasumicna/3</a> tri nasumične knjige</li>
+    <li><a href="/api/knjige/autori">/api/knjige/autori</a> spisak autora</li>
+    <li><a href="/api/knjige/statistika">/api/knjige/statistika</a> broj knjiga po žanru</li>
+    <li><a href="/api/knjige/zanr/roman">/api/knjige/zanr/roman</a> knjige jednog žanra</li>
+    <li><a href="/api/knjige/naslov/dervis-i-smrt">/api/knjige/naslov/dervis-i-smrt</a> knjiga po slugu naslova</li>
+  </ul>
+</section>
+
 <%- include("partials/podnozje") %>

@@ -125,7 +125,7 @@ console.log(imeKnjige, "-", autor);
 const [prva, ...ostale] = knjige; // izvadi elemente iz niza
 console.log("prva:", prva.naslov, "| ostalih:", ostale.length);
 
-// U Express-u će||, te viđati ovo:
+// U Express-u ćete viđati ovo:
 // const { id } = req.params;      isto kao: const id = req.params.id;
 
 // ------------------------------------------------------------
