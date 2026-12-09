@@ -1,0 +1,27 @@
+<%- include("../partials/zaglavlje") %>
+
+<p><a href="/autori">← Svi autori</a></p>
+
+<h1><%= autor.ime %></h1>
+
+<section class="kartica">
+  <p><strong>Rođen:</strong> <%= autor.rodjen %></p>
+  <% if (autor.umro) { %>
+    <p><strong>Umro:</strong> <%= autor.umro %></p>
+  <% } %>
+  <p><%= autor.opis %></p>
+</section>
+
+<h2>Knjige u biblioteci</h2>
+
+<% if (knjige.length === 0) { %>
+  <p>Biblioteka trenutno nema knjiga ovog autora.</p>
+<% } else { %>
+  <ul>
+    <% knjige.forEach(function (knjiga) { %>
+      <li><a href="/knjige/<%= knjiga.id %>"><%= knjiga.naslov %></a> (<%= knjiga.godina %>)</li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<%- include("../partials/podnozje") %>

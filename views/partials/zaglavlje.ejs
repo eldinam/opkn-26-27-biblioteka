@@ -19,6 +19,11 @@
       <% } else { %>
         <a href="/knjige">Knjige</a>
       <% } %>
+      <% if (locals.aktivna === "autori") { %>
+        <a href="/autori" class="aktivna">Autori</a>
+      <% } else { %>
+        <a href="/autori">Autori</a>
+      <% } %>
       <a href="/api/knjige">API</a>
     </nav>
     <main>

@@ -41,6 +41,13 @@ async function poZanru(zanr) {
   });
 }
 
+// Knjige jednog autora, po imenu autora
+async function poAutoru(ime) {
+  return knjige.filter(function (k) {
+    return k.autor === ime;
+  });
+}
+
 // Knjiga po slugu naslova, npr. "dervis-i-smrt"
 async function poSlugu(slug) {
   return knjige.find(function (k) {
@@ -92,6 +99,7 @@ module.exports = {
   poId: poId,
   izPerioda: izPerioda,
   poZanru: poZanru,
+  poAutoru: poAutoru,
   poSlugu: poSlugu,
   autori: autori,
   brojPoZanru: brojPoZanru,

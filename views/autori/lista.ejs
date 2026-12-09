@@ -1,0 +1,23 @@
+<%- include("../partials/zaglavlje") %>
+
+<h1>Autori</h1>
+
+<% if (autori.length === 0) { %>
+  <p>U biblioteci trenutno nema autora.</p>
+<% } else { %>
+  <table class="tabela">
+    <thead>
+      <tr><th>Ime</th><th>Godine života</th></tr>
+    </thead>
+    <tbody>
+      <% autori.forEach(function (autor) { %>
+        <tr>
+          <td><a href="/autori/<%= autor.id %>"><%= autor.ime %></a></td>
+          <td><%= autor.rodjen %>–<%= autor.umro || "" %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include("../partials/podnozje") %>
