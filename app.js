@@ -8,6 +8,7 @@ const indexRouter = require("./routes/index");
 const knjigeRouter = require("./routes/knjige"); // HTML stranice
 const apiKnjigeRouter = require("./routes/apiKnjige"); // JSON (API)
 const autoriRouter = require("./routes/autori"); // HTML stranice za autore
+const apiAutoriRouter = require("./routes/apiAutori"); // JSON (API) za autore
 
 var app = express();
 
@@ -25,6 +26,7 @@ app.use("/", indexRouter);
 app.use("/knjige", knjigeRouter); // stranice za ljude: HTML
 app.use("/api/knjige", apiKnjigeRouter); // podaci za programe: JSON
 app.use("/autori", autoriRouter);
+app.use("/api/autori", apiAutoriRouter);
 
 // 404: nijedna ruta iznad nije odgovorila na ovu adresu
 app.use(function (req, res) {

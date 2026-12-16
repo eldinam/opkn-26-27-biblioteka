@@ -12,6 +12,11 @@
   <p><%= autor.opis %></p>
 </section>
 
+<div class="akcije">
+  <a href="/autori/<%= autor.id %>/izmijeni" class="dugme">Izmijeni</a>
+  <a href="/autori/<%= autor.id %>/obrisi" class="dugme opasno">Obriši</a>
+</div>
+
 <h2>Knjige u biblioteci</h2>
 
 <% if (knjige.length === 0) { %>

@@ -55,3 +55,33 @@ DELETE http://localhost:3000/api/knjige/5
 
 ### DELETE iste knjige ponovo (sada 404)
 DELETE http://localhost:3000/api/knjige/5
+
+### ---------- Autori (rješenje bonusa 8) ----------
+
+### GET: svi autori
+GET http://localhost:3000/api/autori
+
+### POST: novi autor (201). Polje "umro" nije obavezno.
+POST http://localhost:3000/api/autori
+Content-Type: application/json
+
+{
+  "ime": "Branko Ćopić",
+  "rodjen": 1915,
+  "umro": 1984,
+  "opis": "Pripovjedač i romanopisac."
+}
+
+### PUT: izmjena autora 3
+PUT http://localhost:3000/api/autori/3
+Content-Type: application/json
+
+{
+  "ime": "Mehmedalija Mak Dizdar",
+  "rodjen": 1917,
+  "umro": 1971,
+  "opis": "Pjesnik, autor zbirke „Kameni spavač“."
+}
+
+### DELETE autora koji ima knjige (409)
+DELETE http://localhost:3000/api/autori/1

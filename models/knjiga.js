@@ -47,13 +47,9 @@ async function poAutoru(ime) {
   return db.prepare("SELECT * FROM knjige WHERE autor = ? ORDER BY godina").all(ime);
 }
 
-// Knjiga po slugu naslova, npr. "dervis-i-smrt".
-// Slug nije kolona u bazi, pa ga računamo u JS-u za svaku knjigu.
+// Knjiga po slugu naslova, npr. "dervis-i-smrt". Slug je kolona u bazi.
 async function poSlugu(slug) {
-  const knjige = await sve();
-  return knjige.find(function (k) {
-    return slugify(k.naslov, { lower: true, strict: true }) === slug;
-  });
+  return db.prepare("SELECT * FROM knjige WHERE slug = ?").get(slug);
 }
 
 // Spisak autora bez ponavljanja. DISTINCT izbaci duplikate.
@@ -130,20 +126,38 @@ function provjeri(knjiga) {
   return greske;
 }
 
+// Napravi slug iz naslova. Ako ga već ima DRUGA knjiga, doda broj: "tvrdjava-2", "tvrdjava-3"...
+// id je knjiga koju mijenjamo (ona smije zadržati svoj slug). Za novu knjigu id je 0.
+function napraviSlug(naslov, id) {
+  // Naslov od samih znakova, npr. "!!!", daje prazan slug. Tada koristimo "knjiga".
+  const osnova = slugify(naslov, { lower: true, strict: true }) || "knjiga";
+  const upit = db.prepare("SELECT id FROM knjige WHERE slug = ? AND id != ?");
+
+  let slug = osnova;
+  let broj = 2;
+  while (upit.get(slug, id)) {
+    slug = osnova + "-" + broj;
+    broj = broj + 1;
+  }
+  return slug;
+}
+
 // INSERT: doda knjigu i vrati njen novi id
 async function dodaj(knjiga) {
+  const slug = napraviSlug(knjiga.naslov, 0);
   const rezultat = db
-    .prepare("INSERT INTO knjige (naslov, autor, godina, zanr) VALUES (?, ?, ?, ?)")
-    .run(knjiga.naslov, knjiga.autor, Number(knjiga.godina), knjiga.zanr);
+    .prepare("INSERT INTO knjige (naslov, slug, autor, godina, zanr) VALUES (?, ?, ?, ?, ?)")
+    .run(knjiga.naslov, slug, knjiga.autor, Number(knjiga.godina), knjiga.zanr);
 
   return rezultat.lastInsertRowid; // id koji je baza dodijelila
 }
 
 // UPDATE: izmijeni knjigu. Vraća true ako je knjiga postojala.
 async function izmijeni(id, knjiga) {
+  const slug = napraviSlug(knjiga.naslov, id); // novi naslov znači i novi slug
   const rezultat = db
-    .prepare("UPDATE knjige SET naslov = ?, autor = ?, godina = ?, zanr = ? WHERE id = ?")
-    .run(knjiga.naslov, knjiga.autor, Number(knjiga.godina), knjiga.zanr, id);
+    .prepare("UPDATE knjige SET naslov = ?, slug = ?, autor = ?, godina = ?, zanr = ? WHERE id = ?")
+    .run(knjiga.naslov, slug, knjiga.autor, Number(knjiga.godina), knjiga.zanr, id);
 
   return rezultat.changes > 0; // changes = broj izmijenjenih redova
 }

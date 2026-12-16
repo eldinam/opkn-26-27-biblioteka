@@ -26,6 +26,7 @@
     <li><a href="/knjige/statistika">/knjige/statistika</a> broj knjiga po žanru</li>
     <li><a href="/autori">/autori</a> svi autori</li>
     <li><a href="/autori/1">/autori/1</a> autor i njegove knjige</li>
+    <li><a href="/autori/novi">/autori/novi</a> forma za novog autora</li>
     <li><a href="/autori/99">/autori/99</a> autor ne postoji (404)</li>
     <li><a href="/nepostojeca-adresa">/nepostojeca-adresa</a> stranica ne postoji (404)</li>
   </ul>
@@ -46,8 +47,10 @@
     <li><a href="/api/knjige/statistika">/api/knjige/statistika</a> broj knjiga po žanru</li>
     <li><a href="/api/knjige/zanr/roman">/api/knjige/zanr/roman</a> knjige jednog žanra</li>
     <li><a href="/api/knjige/naslov/dervis-i-smrt">/api/knjige/naslov/dervis-i-smrt</a> knjiga po slugu naslova</li>
+    <li><a href="/api/autori">/api/autori</a> svi autori</li>
+    <li><a href="/api/autori/1">/api/autori/1</a> jedan autor</li>
   </ul>
-  <p>POST, PUT i DELETE na <code>/api/knjige</code> se ne mogu otvoriti linkom. Primjeri su u <code>materijali/v_06/zahtjevi.http</code>.</p>
+  <p>POST, PUT i DELETE na <code>/api/knjige</code> i <code>/api/autori</code> se ne mogu otvoriti linkom. Primjeri su u <code>materijali/v_06/zahtjevi.http</code>.</p>
 </section>
 
 <%- include("partials/podnozje") %>

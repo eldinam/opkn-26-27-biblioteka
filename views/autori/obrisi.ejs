@@ -1,0 +1,25 @@
+<%- include("../partials/zaglavlje") %>
+
+<h1>Brisanje autora</h1>
+
+<% if (brojKnjiga > 0) { %>
+  <section class="kartica">
+    <p>Autor <strong><%= autor.ime %></strong> se ne može obrisati, jer ima knjige u biblioteci (<%= brojKnjiga %>).</p>
+    <p>Prvo obrišite njegove knjige.</p>
+  </section>
+  <p><a href="/autori/<%= autor.id %>">← Nazad na autora</a></p>
+<% } else { %>
+  <section class="kartica">
+    <p>Da li sigurno želite obrisati autora <strong><%= autor.ime %></strong>?</p>
+    <p>Ovo se ne može poništiti.</p>
+  </section>
+
+  <div class="akcije">
+    <form method="POST" action="/autori/<%= autor.id %>/obrisi">
+      <button type="submit" class="dugme opasno">Da, obriši</button>
+    </form>
+    <a href="/autori/<%= autor.id %>">Odustani</a>
+  </div>
+<% } %>
+
+<%- include("../partials/podnozje") %>

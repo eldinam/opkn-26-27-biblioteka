@@ -1,0 +1,35 @@
+<%- include("../partials/zaglavlje") %>
+
+<p><a href="/autori">← Svi autori</a></p>
+
+<h1><%= naslov %></h1>
+
+<%# Ista forma služi za dodavanje i izmjenu, kao kod knjiga. %>
+<form method="POST" action="<%= akcija %>" class="forma">
+  <label>
+    Ime i prezime
+    <input type="text" name="ime" value="<%= autor.ime || '' %>" />
+    <% if (greske.ime) { %><span class="greska"><%= greske.ime %></span><% } %>
+  </label>
+
+  <label>
+    Godina rođenja
+    <input type="text" name="rodjen" value="<%= autor.rodjen || '' %>" />
+    <% if (greske.rodjen) { %><span class="greska"><%= greske.rodjen %></span><% } %>
+  </label>
+
+  <label>
+    Godina smrti (prazno ako je autor živ)
+    <input type="text" name="umro" value="<%= autor.umro || '' %>" />
+    <% if (greske.umro) { %><span class="greska"><%= greske.umro %></span><% } %>
+  </label>
+
+  <label>
+    Kratak opis
+    <textarea name="opis" rows="3"><%= autor.opis || '' %></textarea>
+  </label>
+
+  <p><button type="submit" class="dugme">Sačuvaj</button></p>
+</form>
+
+<%- include("../partials/podnozje") %>

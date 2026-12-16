@@ -97,7 +97,8 @@ a {
   color: #555;
 }
 
-.forma input {
+.forma input,
+.forma textarea {
   padding: 8px;
   border: 1px solid #ccc;
   border-radius: 4px;
