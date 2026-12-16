@@ -7,10 +7,14 @@ Kroz semestar gradimo web aplikaciju za biblioteku u Node.js-u sa Express-om i E
 
 ```bash
 npm install
+cp .env.example .env    # Windows (cmd): copy .env.example .env
+npm run seed
 npm run dev
 ```
 
 Aplikacija radi na http://localhost:3000. `npm run dev` restartuje server kada sačuvate fajl.
+
+`npm run seed` pravi SQLite bazu (`biblioteka.db`) i puni je početnim podacima. Pokrenite ga ponovo kad god želite vratiti bazu na početno stanje.
 
 ## Stanje po sedmicama
 
@@ -42,9 +46,9 @@ npm install
 | V_03 | Rute |
 | V_04 | EJS šabloni i dijelovi stranice (dva termina) |
 | V_05 | MVC: ko je za šta zadužen u kodu |
-| V_06 | Baza podataka |
-| V_07 | Forme i validacija nad bazom |
+| V_06 | Baza podataka i CRUD |
+| V_07 | Login: autentifikacija i autorizacija |
 | V_08 | Veze među tabelama, pretraga i filteri |
-| V_09 | Login: autentifikacija i autorizacija |
-| V_10 | Upload slika, JSON API i fetch |
+| V_09 | Upload slika i fetch iz browsera |
+| V_10 | Konsultacije i ponavljanje |
 | V_15 | Odbrana projekata |

@@ -1,0 +1,57 @@
+### Zahtjevi za JSON API knjiga.
+### U VS Code-u instalirajte ekstenziju "REST Client" (autor Huachao Mao),
+### pa iznad svakog zahtjeva kliknite "Send Request". Server mora raditi (npm run dev).
+
+### GET: sve knjige
+GET http://localhost:3000/api/knjige
+
+### GET: jedna knjiga
+GET http://localhost:3000/api/knjige/1
+
+### POST: nova knjiga (odgovor 201 i knjiga sa novim id-om)
+POST http://localhost:3000/api/knjige
+Content-Type: application/json
+
+{
+  "naslov": "Kameni spavač",
+  "autor": "Mak Dizdar",
+  "godina": 1966,
+  "zanr": "poezija"
+}
+
+### POST sa greškom (odgovor 400 i spisak grešaka)
+POST http://localhost:3000/api/knjige
+Content-Type: application/json
+
+{
+  "naslov": "",
+  "godina": 3000
+}
+
+### PUT: izmjena knjige 1 (šalju se SVI podaci)
+PUT http://localhost:3000/api/knjige/1
+Content-Type: application/json
+
+{
+  "naslov": "Na Drini ćuprija",
+  "autor": "Ivo Andrić",
+  "godina": 1945,
+  "zanr": "historijski roman"
+}
+
+### PUT na knjigu koja ne postoji (404)
+PUT http://localhost:3000/api/knjige/999
+Content-Type: application/json
+
+{
+  "naslov": "Nema je",
+  "autor": "Niko",
+  "godina": 2000,
+  "zanr": "roman"
+}
+
+### DELETE: brisanje knjige 5 (odgovor 204, bez tijela)
+DELETE http://localhost:3000/api/knjige/5
+
+### DELETE iste knjige ponovo (sada 404)
+DELETE http://localhost:3000/api/knjige/5

@@ -10,4 +10,11 @@
   <p><strong>Žanr:</strong> <%= knjiga.zanr %></p>
 </section>
 
+<div class="akcije">
+  <a href="/knjige/<%= knjiga.id %>/izmijeni" class="dugme">Izmijeni</a>
+
+  <%# Link vodi na stranicu za potvrdu (GET). Tek dugme na toj stranici briše (POST). %>
+  <a href="/knjige/<%= knjiga.id %>/obrisi" class="dugme opasno">Obriši</a>
+</div>
+
 <%- include("../partials/podnozje") %>

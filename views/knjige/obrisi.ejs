@@ -1,0 +1,18 @@
+<%- include("../partials/zaglavlje") %>
+
+<h1>Brisanje knjige</h1>
+
+<section class="kartica">
+  <p>Da li sigurno želite obrisati knjigu <strong><%= knjiga.naslov %></strong> (<%= knjiga.autor %>, <%= knjiga.godina %>)?</p>
+  <p>Ovo se ne može poništiti.</p>
+</section>
+
+<%# Ova stranica samo pita (GET). Brisanje radi tek forma ispod, metodom POST. %>
+<div class="akcije">
+  <form method="POST" action="/knjige/<%= knjiga.id %>/obrisi">
+    <button type="submit" class="dugme opasno">Da, obriši</button>
+  </form>
+  <a href="/knjige/<%= knjiga.id %>">Odustani</a>
+</div>
+
+<%- include("../partials/podnozje") %>

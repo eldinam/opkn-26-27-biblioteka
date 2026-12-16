@@ -1,0 +1,36 @@
+<%- include("../partials/zaglavlje") %>
+
+<p><a href="/knjige">← Sve knjige</a></p>
+
+<h1><%= naslov %></h1>
+
+<%# Ista forma služi za dodavanje i izmjenu. Kontroler šalje "akcija" (kuda ide POST) i "knjiga" (popunjene vrijednosti). %>
+<form method="POST" action="<%= akcija %>" class="forma">
+  <label>
+    Naslov
+    <input type="text" name="naslov" value="<%= knjiga.naslov || '' %>" />
+    <% if (greske.naslov) { %><span class="greska"><%= greske.naslov %></span><% } %>
+  </label>
+
+  <label>
+    Autor
+    <input type="text" name="autor" value="<%= knjiga.autor || '' %>" />
+    <% if (greske.autor) { %><span class="greska"><%= greske.autor %></span><% } %>
+  </label>
+
+  <label>
+    Godina
+    <input type="text" name="godina" value="<%= knjiga.godina || '' %>" />
+    <% if (greske.godina) { %><span class="greska"><%= greske.godina %></span><% } %>
+  </label>
+
+  <label>
+    Žanr
+    <input type="text" name="zanr" value="<%= knjiga.zanr || '' %>" />
+    <% if (greske.zanr) { %><span class="greska"><%= greske.zanr %></span><% } %>
+  </label>
+
+  <p><button type="submit" class="dugme">Sačuvaj</button></p>
+</form>
+
+<%- include("../partials/podnozje") %>

@@ -19,7 +19,9 @@
   <h2>Stranice</h2>
   <ul class="linkovi">
     <li><a href="/knjige">/knjige</a> sve knjige</li>
-    <li><a href="/knjige/2">/knjige/2</a> jedna knjiga</li>
+    <li><a href="/knjige/2">/knjige/2</a> jedna knjiga (sa dugmadima Izmijeni i Obriši)</li>
+    <li><a href="/knjige/nova">/knjige/nova</a> forma za novu knjigu</li>
+    <li><a href="/knjige/2/izmijeni">/knjige/2/izmijeni</a> forma za izmjenu knjige</li>
     <li><a href="/knjige/99">/knjige/99</a> knjiga ne postoji (404)</li>
     <li><a href="/knjige/statistika">/knjige/statistika</a> broj knjiga po žanru</li>
     <li><a href="/autori">/autori</a> svi autori</li>
@@ -45,6 +47,7 @@
     <li><a href="/api/knjige/zanr/roman">/api/knjige/zanr/roman</a> knjige jednog žanra</li>
     <li><a href="/api/knjige/naslov/dervis-i-smrt">/api/knjige/naslov/dervis-i-smrt</a> knjiga po slugu naslova</li>
   </ul>
+  <p>POST, PUT i DELETE na <code>/api/knjige</code> se ne mogu otvoriti linkom. Primjeri su u <code>materijali/v_06/zahtjevi.http</code>.</p>
 </section>
 
 <%- include("partials/podnozje") %>

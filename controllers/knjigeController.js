@@ -57,8 +57,138 @@ async function detalji(req, res, next) {
   }
 }
 
+// Pomoćna: prikaz stranice "knjiga ne postoji" (koriste je detalji, izmjena i brisanje)
+function nemaKnjige(req, res) {
+  res.status(404).render("knjige/nema", {
+    naslov: "Knjiga ne postoji",
+    aktivna: "knjige",
+    id: req.params.id,
+  });
+}
+
+// GET /knjige/nova: prazna forma
+async function nova(req, res) {
+  res.render("knjige/forma", {
+    naslov: "Nova knjiga",
+    aktivna: "knjige",
+    akcija: "/knjige", // kuda forma šalje podatke
+    knjiga: {},
+    greske: {},
+  });
+}
+
+// POST /knjige: podaci iz forme stižu u req.body
+async function dodaj(req, res, next) {
+  try {
+    const knjiga = Knjiga.procitaj(req.body);
+    const greske = Knjiga.provjeri(knjiga);
+
+    // Ima grešaka: ista forma ponovo, sa porukama i unesenim vrijednostima
+    if (Object.keys(greske).length > 0) {
+      return res.status(400).render("knjige/forma", {
+        naslov: "Nova knjiga",
+        aktivna: "knjige",
+        akcija: "/knjige",
+        knjiga: knjiga,
+        greske: greske,
+      });
+    }
+
+    const id = await Knjiga.dodaj(knjiga);
+    res.redirect("/knjige/" + id); // poslije POST-a uvijek redirect
+  } catch (greska) {
+    next(greska);
+  }
+}
+
+// GET /knjige/3/izmijeni: forma popunjena podacima knjige
+async function urediForma(req, res, next) {
+  try {
+    const knjiga = await Knjiga.poId(Number(req.params.id));
+    if (!knjiga) {
+      return nemaKnjige(req, res);
+    }
+
+    res.render("knjige/forma", {
+      naslov: "Izmjena: " + knjiga.naslov,
+      aktivna: "knjige",
+      akcija: "/knjige/" + knjiga.id + "/izmijeni",
+      knjiga: knjiga,
+      greske: {},
+    });
+  } catch (greska) {
+    next(greska);
+  }
+}
+
+// POST /knjige/3/izmijeni
+async function izmijeni(req, res, next) {
+  try {
+    const id = Number(req.params.id);
+    const knjiga = Knjiga.procitaj(req.body);
+    const greske = Knjiga.provjeri(knjiga);
+
+    if (Object.keys(greske).length > 0) {
+      return res.status(400).render("knjige/forma", {
+        naslov: "Izmjena knjige",
+        aktivna: "knjige",
+        akcija: "/knjige/" + id + "/izmijeni",
+        knjiga: knjiga,
+        greske: greske,
+      });
+    }
+
+    const postojala = await Knjiga.izmijeni(id, knjiga);
+    if (!postojala) {
+      return nemaKnjige(req, res);
+    }
+
+    res.redirect("/knjige/" + id);
+  } catch (greska) {
+    next(greska);
+  }
+}
+
+// GET /knjige/3/obrisi: stranica koja pita "Da li ste sigurni?"
+async function potvrdaBrisanja(req, res, next) {
+  try {
+    const knjiga = await Knjiga.poId(Number(req.params.id));
+    if (!knjiga) {
+      return nemaKnjige(req, res);
+    }
+
+    res.render("knjige/obrisi", {
+      naslov: "Brisanje: " + knjiga.naslov,
+      aktivna: "knjige",
+      knjiga: knjiga,
+    });
+  } catch (greska) {
+    next(greska);
+  }
+}
+
+// POST /knjige/3/obrisi: stvarno brisanje
+async function obrisi(req, res, next) {
+  try {
+    const postojala = await Knjiga.obrisi(Number(req.params.id));
+    if (!postojala) {
+      return nemaKnjige(req, res);
+    }
+
+    res.redirect("/knjige");
+  } catch (greska) {
+    next(greska);
+  }
+}
+
 module.exports = {
   lista: lista,
   statistika: statistika,
   detalji: detalji,
+  nova: nova,
+  dodaj: dodaj,
+  urediForma: urediForma,
+  izmijeni: izmijeni,
+  potvrdaBrisanja: potvrdaBrisanja,
+  obrisi: obrisi,
 };

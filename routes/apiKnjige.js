@@ -14,4 +14,9 @@ router.get("/zanr/:zanr", apiKnjigeController.poZanru);
 router.get("/naslov/:slug", apiKnjigeController.poSlugu);
 router.get("/:id", apiKnjigeController.poId); // dinamička ruta je posljednja
 
+// Ista adresa, druga HTTP metoda = druga akcija (REST)
+router.post("/", apiKnjigeController.dodaj); // napravi
+router.put("/:id", apiKnjigeController.izmijeni); // izmijeni
+router.delete("/:id", apiKnjigeController.obrisi); // obriši
+
 module.exports = router;

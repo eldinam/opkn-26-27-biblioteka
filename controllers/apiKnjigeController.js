@@ -134,7 +134,65 @@ async function poId(req, res, next) {
   }
 }
 
+// POST /api/knjige: JSON u tijelu zahtjeva, npr. { "naslov": "...", "autor": "...", "godina": 1980, "zanr": "roman" }
+async function dodaj(req, res, next) {
+  try {
+    const knjiga = Knjiga.procitaj(req.body);
+    const greske = Knjiga.provjeri(knjiga);
+
+    if (Object.keys(greske).length > 0) {
+      return res.status(400).json({ greske: greske });
+    }
+
+    const id = await Knjiga.dodaj(knjiga);
+    const nova = await Knjiga.poId(id);
+    res.status(201).json(nova); // 201 Created: nešto je napravljeno
+  } catch (greska) {
+    next(greska);
+  }
+}
+
+// PUT /api/knjige/3: zamijeni sve podatke knjige
+async function izmijeni(req, res, next) {
+  try {
+    const id = Number(req.params.id);
+    const knjiga = Knjiga.procitaj(req.body);
+    const greske = Knjiga.provjeri(knjiga);
+
+    if (Object.keys(greske).length > 0) {
+      return res.status(400).json({ greske: greske });
+    }
+
+    const postojala = await Knjiga.izmijeni(id, knjiga);
+    if (!postojala) {
+      return res.status(404).json({ greska: "Knjiga " + req.params.id + " ne postoji" });
+    }
+
+    const izmijenjena = await Knjiga.poId(id);
+    res.json(izmijenjena);
+  } catch (greska) {
+    next(greska);
+  }
+}
+
+// DELETE /api/knjige/3
+async function obrisi(req, res, next) {
+  try {
+    const postojala = await Knjiga.obrisi(Number(req.params.id));
+    if (!postojala) {
+      return res.status(404).json({ greska: "Knjiga " + req.params.id + " ne postoji" });
+    }
+
+    res.status(204).end(); // 204 No Content: uspjelo, nema šta vratiti
+  } catch (greska) {
+    next(greska);
+  }
+}
+
 module.exports = {
+  dodaj: dodaj,
+  izmijeni: izmijeni,
+  obrisi: obrisi,
   sve: sve,
   broj: broj,
   nasumicna: nasumicna,
