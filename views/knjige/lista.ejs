@@ -1,7 +1,10 @@
 <%- include("../partials/zaglavlje") %>
 
 <h1>Knjige</h1>
-<p><a href="/knjige/nova" class="dugme">+ Nova knjiga</a></p>
+<%# Skrivanje dugmadi je samo ljepši izgled. Prava zaštita je samoAdmin u rutama. %>
+<% if (korisnik && korisnik.uloga === "admin") { %>
+  <p><a href="/knjige/nova" class="dugme">+ Nova knjiga</a></p>
+<% } %>
 
 <% if (knjige.length === 0) { %>
   <p>U biblioteci trenutno nema knjiga.</p>

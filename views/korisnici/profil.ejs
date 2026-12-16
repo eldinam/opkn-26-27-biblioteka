@@ -1,0 +1,12 @@
+<%- include("../partials/zaglavlje") %>
+
+<h1>Moj profil</h1>
+
+<%# "korisnik" ne šalje kontroler, nego middleware ucitajKorisnika preko res.locals %>
+<section class="kartica">
+  <p><strong>Ime:</strong> <%= korisnik.ime %></p>
+  <p><strong>Email:</strong> <%= korisnik.email %></p>
+  <p><strong>Uloga:</strong> <%= korisnik.uloga %></p>
+</section>
+
+<%- include("../partials/podnozje") %>

@@ -1,56 +1,86 @@
 <%- include("partials/zaglavlje") %>
 
-<h1><%= naslov %></h1>
-<p class="datum"><%= datum %></p>
-<p>Katalog knjiga naše biblioteke. U biblioteci je trenutno <strong><%= brojKnjiga %></strong> knjiga. <a href="/knjige">Pogledaj sve knjige</a></p>
-
-<section class="kartica">
-  <h2>Preporuka dana</h2>
-  <p><strong><%= preporuka.naslov %></strong>, <%= preporuka.autor %> (<%= preporuka.godina %>)</p>
-  <p class="datum">Od izdanja je prošlo <%= prijeGodina %> god.</p>
+<section class="uvod">
+  <p class="uvod-datum"><%= datum %></p>
+  <h1><%= naslov %></h1>
+  <p>Katalog knjiga i autora. U biblioteci je trenutno knjiga: <strong><%= brojKnjiga %></strong></p>
+  <div class="akcije">
+    <a href="/knjige" class="dugme svijetlo">Pogledaj knjige</a>
+    <a href="/autori" class="dugme prazno">Autori</a>
+  </div>
 </section>
 
-<section class="kartica">
-  <h2>Zanimljivost dana</h2>
-  <p><%= zanimljivost %></p>
-</section>
+<div class="mreza">
+  <section class="kartica">
+    <h2>Preporuka dana</h2>
+    <% if (preporuka) { %>
+      <p class="istaknuto"><a href="/knjige/<%= preporuka.id %>"><%= preporuka.naslov %></a></p>
+      <p><%= preporuka.autor %>, <%= preporuka.godina %>. Od izdanja je prošlo <%= prijeGodina %> god.</p>
+    <% } else { %>
+      <p>U biblioteci trenutno nema knjiga.</p>
+    <% } %>
+  </section>
 
-<section class="kartica">
-  <h2>Stranice</h2>
-  <ul class="linkovi">
-    <li><a href="/knjige">/knjige</a> sve knjige</li>
-    <li><a href="/knjige/2">/knjige/2</a> jedna knjiga (sa dugmadima Izmijeni i Obriši)</li>
-    <li><a href="/knjige/nova">/knjige/nova</a> forma za novu knjigu</li>
-    <li><a href="/knjige/2/izmijeni">/knjige/2/izmijeni</a> forma za izmjenu knjige</li>
-    <li><a href="/knjige/99">/knjige/99</a> knjiga ne postoji (404)</li>
-    <li><a href="/knjige/statistika">/knjige/statistika</a> broj knjiga po žanru</li>
-    <li><a href="/autori">/autori</a> svi autori</li>
-    <li><a href="/autori/1">/autori/1</a> autor i njegove knjige</li>
-    <li><a href="/autori/novi">/autori/novi</a> forma za novog autora</li>
-    <li><a href="/autori/99">/autori/99</a> autor ne postoji (404)</li>
-    <li><a href="/nepostojeca-adresa">/nepostojeca-adresa</a> stranica ne postoji (404)</li>
-  </ul>
-</section>
+  <section class="kartica">
+    <h2>Zanimljivost dana</h2>
+    <p class="istaknuto"><%= zanimljivost %></p>
+  </section>
+</div>
 
-<section class="kartica">
-  <h2>API (JSON)</h2>
-  <ul class="linkovi">
-    <li><a href="/api/knjige">/api/knjige</a> sve knjige</li>
-    <li><a href="/api/knjige?od=1950&do=1970">/api/knjige?od=1950&amp;do=1970</a> knjige iz perioda</li>
-    <li><a href="/api/knjige?od=abc">/api/knjige?od=abc</a> pogrešan parametar (400)</li>
-    <li><a href="/api/knjige/3">/api/knjige/3</a> jedna knjiga</li>
-    <li><a href="/api/knjige/99">/api/knjige/99</a> knjiga ne postoji (404)</li>
-    <li><a href="/api/knjige/broj">/api/knjige/broj</a> broj knjiga</li>
-    <li><a href="/api/knjige/nasumicna">/api/knjige/nasumicna</a> nasumična knjiga</li>
-    <li><a href="/api/knjige/nasumicna/3">/api/knjige/nasumicna/3</a> tri nasumične knjige</li>
-    <li><a href="/api/knjige/autori">/api/knjige/autori</a> spisak autora</li>
-    <li><a href="/api/knjige/statistika">/api/knjige/statistika</a> broj knjiga po žanru</li>
-    <li><a href="/api/knjige/zanr/roman">/api/knjige/zanr/roman</a> knjige jednog žanra</li>
-    <li><a href="/api/knjige/naslov/dervis-i-smrt">/api/knjige/naslov/dervis-i-smrt</a> knjiga po slugu naslova</li>
-    <li><a href="/api/autori">/api/autori</a> svi autori</li>
-    <li><a href="/api/autori/1">/api/autori/1</a> jedan autor</li>
-  </ul>
-  <p>POST, PUT i DELETE na <code>/api/knjige</code> i <code>/api/autori</code> se ne mogu otvoriti linkom. Primjeri su u <code>materijali/v_06/zahtjevi.http</code>.</p>
-</section>
+<%# Spisak svih adresa, za vježbe. details/summary je HTML element koji se otvara na klik, bez JavaScript-a. %>
+<details class="adrese">
+  <summary>Sve adrese u aplikaciji (za vježbe)</summary>
+
+  <div class="mreza">
+    <section>
+      <h3>Knjige</h3>
+      <ul class="linkovi">
+        <li><a href="/knjige">/knjige</a> sve knjige</li>
+        <li><a href="/knjige/2">/knjige/2</a> jedna knjiga</li>
+        <li><a href="/knjige/statistika">/knjige/statistika</a> broj knjiga po žanru</li>
+        <li><a href="/knjige/nova">/knjige/nova</a> nova knjiga (admin)</li>
+        <li><a href="/knjige/2/izmijeni">/knjige/2/izmijeni</a> izmjena (admin)</li>
+        <li><a href="/knjige/99">/knjige/99</a> ne postoji (404)</li>
+      </ul>
+
+      <h3>Autori</h3>
+      <ul class="linkovi">
+        <li><a href="/autori">/autori</a> svi autori</li>
+        <li><a href="/autori/1">/autori/1</a> autor i njegove knjige</li>
+        <li><a href="/autori/novi">/autori/novi</a> novi autor (admin)</li>
+        <li><a href="/autori/99">/autori/99</a> ne postoji (404)</li>
+      </ul>
+
+      <h3>Korisnici i ostalo</h3>
+      <ul class="linkovi">
+        <li><a href="/registracija">/registracija</a> novi nalog</li>
+        <li><a href="/prijava">/prijava</a> prijava</li>
+        <li><a href="/profil">/profil</a> moj profil (prijavljeni)</li>
+        <li><a href="/nepostojeca-adresa">/nepostojeca-adresa</a> ne postoji (404)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>API (JSON)</h3>
+      <ul class="linkovi">
+        <li><a href="/api/knjige">/api/knjige</a> sve knjige</li>
+        <li><a href="/api/knjige/3">/api/knjige/3</a> jedna knjiga</li>
+        <li><a href="/api/knjige/99">/api/knjige/99</a> ne postoji (404)</li>
+        <li><a href="/api/knjige?od=1950&do=1970">/api/knjige?od=1950&amp;do=1970</a> iz perioda</li>
+        <li><a href="/api/knjige?od=abc">/api/knjige?od=abc</a> pogrešan parametar (400)</li>
+        <li><a href="/api/knjige/broj">/api/knjige/broj</a> broj knjiga</li>
+        <li><a href="/api/knjige/nasumicna">/api/knjige/nasumicna</a> nasumična knjiga</li>
+        <li><a href="/api/knjige/nasumicna/3">/api/knjige/nasumicna/3</a> tri nasumične</li>
+        <li><a href="/api/knjige/autori">/api/knjige/autori</a> spisak autora</li>
+        <li><a href="/api/knjige/statistika">/api/knjige/statistika</a> broj po žanru</li>
+        <li><a href="/api/knjige/zanr/roman">/api/knjige/zanr/roman</a> jedan žanr</li>
+        <li><a href="/api/knjige/naslov/dervis-i-smrt">/api/knjige/naslov/dervis-i-smrt</a> po slugu</li>
+        <li><a href="/api/autori">/api/autori</a> svi autori</li>
+        <li><a href="/api/autori/1">/api/autori/1</a> jedan autor</li>
+      </ul>
+      <p>POST, PUT i DELETE se ne mogu otvoriti linkom i traže prijavu kao admin. Primjeri su u <code>materijali/v_07/zahtjevi.http</code>.</p>
+    </section>
+  </div>
+</details>
 
 <%- include("partials/podnozje") %>

@@ -1,0 +1,39 @@
+### Zahtjevi za prijavu i zaštićeni API (ekstenzija "REST Client" u VS Code-u).
+### Server mora raditi (npm run dev). Šaljite ih redom.
+### REST Client sam pamti kolačić, kao i browser. Zato poslije prijave server zna ko ste.
+
+### 1. DELETE bez prijave: 401 (server ne zna ko ste)
+DELETE http://localhost:3000/api/knjige/5
+
+### 2. Prijava kao član (nalozi su u data/korisnici.js)
+POST http://localhost:3000/prijava
+Content-Type: application/x-www-form-urlencoded
+
+email=clan@biblioteka.ba&lozinka=clan12345
+
+### 3. DELETE kao član: 403 (server zna ko ste, ali ne smijete)
+DELETE http://localhost:3000/api/knjige/5
+
+### 4. Prijava kao admin
+POST http://localhost:3000/prijava
+Content-Type: application/x-www-form-urlencoded
+
+email=admin@biblioteka.ba&lozinka=admin12345
+
+### 5. DELETE kao admin: 204
+DELETE http://localhost:3000/api/knjige/5
+
+### 6. Odjava
+POST http://localhost:3000/odjava
+
+### 7. Poslije odjave: opet 401
+DELETE http://localhost:3000/api/knjige/4
+
+### 8. Registracija sa poljem "uloga=admin". Koju ulogu dobije novi korisnik?
+POST http://localhost:3000/registracija
+Content-Type: application/x-www-form-urlencoded
+
+ime=Haker&email=haker@primjer.ba&lozinka=lozinka123&lozinka2=lozinka123&uloga=admin
+
+### 9. Pogledajte red "Uloga" na profilu
+GET http://localhost:3000/profil

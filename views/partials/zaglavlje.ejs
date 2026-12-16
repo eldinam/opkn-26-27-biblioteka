@@ -6,6 +6,18 @@
     <link rel="stylesheet" href="/stylesheets/style.css" />
   </head>
   <body>
+    <%# Traka sa nalogom. "korisnik" stiže iz middleware-a ucitajKorisnika (res.locals). %>
+    <div class="traka">
+      <% if (locals.korisnik) { %>
+        <span>Prijavljeni ste: <strong><%= korisnik.ime %></strong> (<%= korisnik.uloga %>)</span>
+        <a href="/profil">Moj profil</a>
+        <form method="POST" action="/odjava"><button type="submit">Odjava</button></form>
+      <% } else { %>
+        <a href="/prijava">Prijava</a>
+        <a href="/registracija">Registracija</a>
+      <% } %>
+    </div>
+
     <nav class="navigacija">
       <a href="/" class="logo">Biblioteka PMF</a>
       <%# kontroler šalje "aktivna", a ovdje taj link dobije klasu "aktivna" %>

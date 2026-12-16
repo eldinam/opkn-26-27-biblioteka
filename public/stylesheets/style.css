@@ -132,3 +132,135 @@ a {
   background: #b3261e;
   border-color: #b3261e;
 }
+
+/* Početna stranica */
+.uvod {
+  background: #2f5d50;
+  color: #fff;
+  border-radius: 12px;
+  padding: 36px 40px;
+  margin-bottom: 20px;
+}
+
+.uvod h1 {
+  font-size: 34px;
+  margin: 6px 0 10px;
+}
+
+.uvod p {
+  font-size: 16px;
+  margin: 0 0 20px;
+}
+
+.uvod .uvod-datum {
+  font-size: 13px;
+  color: #f3c79f;
+  margin: 0;
+}
+
+.dugme.svijetlo {
+  background: #fff;
+  border-color: #fff;
+  color: #2f5d50;
+  font-weight: bold;
+}
+
+.dugme.prazno {
+  background: none;
+  border-color: #fff;
+}
+
+/* Dvije kolone; u uskom prozoru same pređu u jednu */
+.mreza {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.mreza .kartica {
+  max-width: none;
+  margin: 0;
+  border-radius: 8px;
+}
+
+.mreza .kartica h2 {
+  font-size: 14px;
+  color: #9a5326;
+  margin: 6px 0;
+}
+
+.istaknuto {
+  font-size: 18px;
+  line-height: 1.45;
+  margin: 8px 0;
+}
+
+.istaknuto a {
+  color: #2f5d50;
+}
+
+.adrese {
+  margin-top: 24px;
+  border: 1px solid #e2ddd1;
+  border-radius: 8px;
+  padding: 14px 20px;
+}
+
+.adrese summary {
+  cursor: pointer;
+  color: #555;
+}
+
+.adrese h3 {
+  font-size: 14px;
+  color: #9a5326;
+  margin: 18px 0 4px;
+}
+
+.adrese .linkovi {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #777;
+}
+
+.adrese .linkovi a {
+  color: #2f5d50;
+  overflow-wrap: anywhere;
+}
+
+/* Traka sa nalogom, iznad navigacije */
+.traka {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 18px;
+  background: #e8efe9;
+  color: #2f5d50;
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.traka span {
+  margin-right: auto;
+}
+
+.traka a,
+.traka button {
+  color: #2f5d50;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.traka form {
+  margin: 0;
+}
+
+.traka button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}

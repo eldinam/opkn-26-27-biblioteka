@@ -3,6 +3,7 @@
 
 DROP TABLE IF EXISTS knjige;
 DROP TABLE IF EXISTS autori;
+DROP TABLE IF EXISTS korisnici;
 
 CREATE TABLE knjige (
   id INTEGER PRIMARY KEY AUTOINCREMENT,  -- primarni ključ: baza sama dodjeljuje 1, 2, 3...
@@ -19,4 +20,12 @@ CREATE TABLE autori (
   rodjen INTEGER NOT NULL,
   umro INTEGER,                          -- bez NOT NULL: prazno (NULL) ako je autor živ
   opis TEXT
+);
+
+CREATE TABLE korisnici (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ime TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,            -- po emailu se korisnik prijavljuje
+  lozinka_hash TEXT NOT NULL,            -- hash, nikad prava lozinka
+  uloga TEXT NOT NULL                    -- 'clan' ili 'admin'
 );

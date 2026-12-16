@@ -10,11 +10,14 @@
   <p><strong>Žanr:</strong> <%= knjiga.zanr %></p>
 </section>
 
+<%# Skrivanje dugmadi je samo ljepši izgled. Prava zaštita je samoAdmin u rutama. %>
+<% if (korisnik && korisnik.uloga === "admin") { %>
 <div class="akcije">
   <a href="/knjige/<%= knjiga.id %>/izmijeni" class="dugme">Izmijeni</a>
 
   <%# Link vodi na stranicu za potvrdu (GET). Tek dugme na toj stranici briše (POST). %>
   <a href="/knjige/<%= knjiga.id %>/obrisi" class="dugme opasno">Obriši</a>
 </div>
+<% } %>
 
 <%- include("../partials/podnozje") %>

@@ -16,6 +16,12 @@ async function pocetna(req, res, next) {
     const preporuka = await Knjiga.nasumicna();
     const zanimljivost = await Zanimljivost.nasumicna();
 
+    // Kad nema nijedne knjige, nema ni preporuke
+    let prijeGodina = null;
+    if (preporuka) {
+      prijeGodina = dayjs().year() - preporuka.godina;
+    }
+
     res.render("index", {
       naslov: "Biblioteka PMF",
       aktivna: "pocetna",
@@ -23,7 +29,7 @@ async function pocetna(req, res, next) {
       zanimljivost: zanimljivost,
       brojKnjiga: knjige.length,
       preporuka: preporuka,
-      prijeGodina: dayjs().year() - preporuka.godina,
+      prijeGodina: prijeGodina,
     });
   } catch (greska) {
     next(greska); // greška ide na stranicu za grešku (app.js)

@@ -1,0 +1,36 @@
+<%- include("../partials/zaglavlje") %>
+
+<h1>Registracija</h1>
+
+<%# Nakon greške vraćamo ime i email, ali lozinku nikad ne šaljemo nazad u stranicu. %>
+<form method="POST" action="/registracija" class="forma">
+  <label>
+    Ime i prezime
+    <input type="text" name="ime" value="<%= podaci.ime || '' %>" />
+    <% if (greske.ime) { %><span class="greska"><%= greske.ime %></span><% } %>
+  </label>
+
+  <label>
+    Email
+    <input type="text" name="email" value="<%= podaci.email || '' %>" />
+    <% if (greske.email) { %><span class="greska"><%= greske.email %></span><% } %>
+  </label>
+
+  <label>
+    Lozinka (najmanje 8 znakova)
+    <input type="password" name="lozinka" />
+    <% if (greske.lozinka) { %><span class="greska"><%= greske.lozinka %></span><% } %>
+  </label>
+
+  <label>
+    Ponovite lozinku
+    <input type="password" name="lozinka2" />
+    <% if (greske.lozinka2) { %><span class="greska"><%= greske.lozinka2 %></span><% } %>
+  </label>
+
+  <p><button type="submit" class="dugme">Registruj se</button></p>
+</form>
+
+<p>Već imate nalog? <a href="/prijava">Prijavite se</a></p>
+
+<%- include("../partials/podnozje") %>

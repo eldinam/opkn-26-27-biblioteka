@@ -1,14 +1,23 @@
+require("dotenv").config({ quiet: true }); // učita .env prije svega ostalog
 var express = require("express");
 var path = require("path");
 var cookieParser = require("cookie-parser");
 var logger = require("morgan");
+const session = require("express-session");
+const { ucitajKorisnika } = require("./middleware/auth");
 
 // Rute (routes/) pozivaju kontrolere (controllers/), kontroleri pozivaju modele (models/)
 const indexRouter = require("./routes/index");
 const knjigeRouter = require("./routes/knjige"); // HTML stranice
 const apiKnjigeRouter = require("./routes/apiKnjige"); // JSON (API)
+const korisniciRouter = require("./routes/korisnici"); // prijava, registracija, odjava
 const autoriRouter = require("./routes/autori"); // HTML stranice za autore
 const apiAutoriRouter = require("./routes/apiAutori"); // JSON (API) za autore
+
+// Bez tajne sesije nisu sigurne, pa aplikacija ne smije ni krenuti
+if (!process.env.TAJNA_SESIJE) {
+  throw new Error("U .env nedostaje TAJNA_SESIJE. Prepišite taj red iz .env.example.");
+}
 
 var app = express();
 
@@ -22,7 +31,23 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 
+// Sesija: browser čuva samo id sesije u kolačiću, a podaci ostaju na serveru
+app.use(
+  session({
+    secret: process.env.TAJNA_SESIJE, // potpisuje kolačić, da ga niko ne može izmijeniti
+    resave: false, // ne snimaj sesiju ako se nije promijenila
+    saveUninitialized: false, // ne pravi kolačić dok se neko ne prijavi
+    cookie: {
+      httpOnly: true, // JavaScript u browseru ne može pročitati kolačić
+      sameSite: "lax", // tuđa stranica ne može slati POST sa našim kolačićem
+      maxAge: 1000 * 60 * 60 * 8, // 8 sati, u milisekundama
+    },
+  })
+);
+app.use(ucitajKorisnika); // poslije sesije, a prije ruta
+
 app.use("/", indexRouter);
+app.use("/", korisniciRouter); // /prijava, /registracija, /odjava, /profil
 app.use("/knjige", knjigeRouter); // stranice za ljude: HTML
 app.use("/api/knjige", apiKnjigeRouter); // podaci za programe: JSON
 app.use("/autori", autoriRouter);
