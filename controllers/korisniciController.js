@@ -28,7 +28,6 @@ async function registracija(req, res, next) {
   try {
     const podaci = Korisnik.procitaj(req.body);
     const greske = Korisnik.provjeri(podaci);
-    b;
 
     if (!greske.email && (await Korisnik.emailZauzet(podaci.email))) {
       greske.email = "Korisnik sa ovim emailom već postoji.";

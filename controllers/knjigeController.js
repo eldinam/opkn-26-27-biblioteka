@@ -1,5 +1,6 @@
 // KONTROLER: stranice za knjige (HTML)
 const Knjiga = require("../models/knjiga");
+const Zaduzenje = require("../models/zaduzenje");
 
 // GET /knjige
 async function lista(req, res, next) {
@@ -51,6 +52,7 @@ async function detalji(req, res, next) {
       naslov: knjiga.naslov,
       aktivna: "knjige",
       knjiga: knjiga,
+      zaduzenje: await Zaduzenje.aktivnoZaKnjigu(knjiga.id), // undefined ako je slobodna
     });
   } catch (greska) {
     next(greska);
@@ -161,6 +163,7 @@ async function potvrdaBrisanja(req, res, next) {
       naslov: "Brisanje: " + knjiga.naslov,
       aktivna: "knjige",
       knjiga: knjiga,
+      zaduzenje: await Zaduzenje.aktivnoZaKnjigu(knjiga.id),
     });
   } catch (greska) {
     next(greska);
@@ -170,11 +173,23 @@ async function potvrdaBrisanja(req, res, next) {
 // POST /knjige/3/obrisi: stvarno brisanje
 async function obrisi(req, res, next) {
   try {
-    const postojala = await Knjiga.obrisi(Number(req.params.id));
-    if (!postojala) {
+    const knjiga = await Knjiga.poId(Number(req.params.id));
+    if (!knjiga) {
       return nemaKnjige(req, res);
     }
 
+    // Zadužena knjiga se ne može obrisati (bonus)
+    const zaduzenje = await Zaduzenje.aktivnoZaKnjigu(knjiga.id);
+    if (zaduzenje) {
+      return res.status(409).render("knjige/obrisi", {
+        naslov: "Brisanje: " + knjiga.naslov,
+        aktivna: "knjige",
+        knjiga: knjiga,
+        zaduzenje: zaduzenje,
+      });
+    }
+
+    await Knjiga.obrisi(knjiga.id);
     res.redirect("/knjige");
   } catch (greska) {
     next(greska);

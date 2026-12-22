@@ -10,6 +10,10 @@
     <div class="traka">
       <% if (locals.korisnik) { %>
         <span>Prijavljeni ste: <strong><%= korisnik.ime %></strong> (<%= korisnik.uloga %>)</span>
+        <% if (korisnik.uloga === "admin") { %>
+          <a href="/zaduzenja/aktivna">Aktivna zaduženja</a>
+        <% } %>
+        <a href="/zaduzenja/moja">Moja zaduženja</a>
         <a href="/profil">Moj profil</a>
         <form method="POST" action="/odjava"><button type="submit">Odjava</button></form>
       <% } else { %>

@@ -2,6 +2,12 @@
 
 <h1>Brisanje knjige</h1>
 
+<% if (zaduzenje) { %>
+<section class="kartica">
+  <p>Knjiga <strong><%= knjiga.naslov %></strong> je trenutno zadužena i ne može se obrisati.</p>
+</section>
+<p><a href="/knjige/<%= knjiga.id %>">← Nazad na knjigu</a></p>
+<% } else { %>
 <section class="kartica">
   <p>Da li sigurno želite obrisati knjigu <strong><%= knjiga.naslov %></strong> (<%= knjiga.autor %>, <%= knjiga.godina %>)?</p>
   <p>Ovo se ne može poništiti.</p>
@@ -14,5 +20,6 @@
   </form>
   <a href="/knjige/<%= knjiga.id %>">Odustani</a>
 </div>
+<% } %>
 
 <%- include("../partials/podnozje") %>

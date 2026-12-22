@@ -1,6 +1,7 @@
 // KONTROLER: JSON API za knjige
 // Isti model kao za HTML stranice, samo se umjesto res.render vraća res.json.
 const Knjiga = require("../models/knjiga");
+const Zaduzenje = require("../models/zaduzenje");
 
 // GET /api/knjige, opciono ?od=1950&do=1970
 async function sve(req, res, next) {
@@ -178,7 +179,13 @@ async function izmijeni(req, res, next) {
 // DELETE /api/knjige/3
 async function obrisi(req, res, next) {
   try {
-    const postojala = await Knjiga.obrisi(Number(req.params.id));
+    const id = Number(req.params.id);
+    const zaduzenje = await Zaduzenje.aktivnoZaKnjigu(id);
+    if (zaduzenje) {
+      return res.status(409).json({ greska: "Knjiga je zadužena i ne može se obrisati" });
+    }
+
+    const postojala = await Knjiga.obrisi(id);
     if (!postojala) {
       return res.status(404).json({ greska: "Knjiga " + req.params.id + " ne postoji" });
     }

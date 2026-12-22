@@ -37,3 +37,35 @@ ime=Haker&email=haker@primjer.ba&lozinka=lozinka123&lozinka2=lozinka123&uloga=ad
 
 ### 9. Pogledajte red "Uloga" na profilu
 GET http://localhost:3000/profil
+
+### ---------- Zaduživanje (rješenje zadatka 7) ----------
+
+### 10. Prijava kao član
+POST http://localhost:3000/prijava
+Content-Type: application/x-www-form-urlencoded
+
+email=clan@biblioteka.ba&lozinka=clan12345
+
+### 11. Zaduži knjigu 1
+POST http://localhost:3000/zaduzenja
+Content-Type: application/x-www-form-urlencoded
+
+knjiga_id=1
+
+### 12. Zaduži istu knjigu ponovo: 409
+POST http://localhost:3000/zaduzenja
+Content-Type: application/x-www-form-urlencoded
+
+knjiga_id=1
+
+### 13. Prijava kao admin
+POST http://localhost:3000/prijava
+Content-Type: application/x-www-form-urlencoded
+
+email=admin@biblioteka.ba&lozinka=admin12345
+
+### 14. Vrati tuđe zaduženje: 403, čak i kao admin
+POST http://localhost:3000/zaduzenja/1/vrati
+
+### 15. Obriši zaduženu knjigu: 409
+DELETE http://localhost:3000/api/knjige/1

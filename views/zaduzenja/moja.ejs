@@ -1,0 +1,32 @@
+<%- include("../partials/zaglavlje") %>
+
+<h1>Moja zaduženja</h1>
+
+<% if (zaduzenja.length === 0) { %>
+  <p>Još niste zadužili nijednu knjigu. <a href="/knjige">Pogledajte knjige</a></p>
+<% } else { %>
+  <table class="tabela">
+    <thead>
+      <tr><th>Knjiga</th><th>Zadužena</th><th>Vraćena</th></tr>
+    </thead>
+    <tbody>
+      <% zaduzenja.forEach(function (zaduzenje) { %>
+        <tr>
+          <td><a href="/knjige/<%= zaduzenje.knjiga.id %>"><%= zaduzenje.knjiga.naslov %></a></td>
+          <td><%= zaduzenje.zaduzeno %></td>
+          <td>
+            <% if (zaduzenje.vraceno) { %>
+              <%= zaduzenje.vraceno %>
+            <% } else { %>
+              <form method="POST" action="/zaduzenja/<%= zaduzenje.id %>/vrati">
+                <button type="submit" class="dugme">Vrati</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include("../partials/podnozje") %>

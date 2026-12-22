@@ -1,0 +1,25 @@
+<%- include("../partials/zaglavlje") %>
+
+<h1>Aktivna zaduženja</h1>
+
+<% if (zaduzenja.length === 0) { %>
+  <p>Trenutno nijedna knjiga nije zadužena.</p>
+<% } else { %>
+  <table class="tabela">
+    <thead>
+      <tr><th>Knjiga</th><th>Član</th><th>Email</th><th>Zadužena</th></tr>
+    </thead>
+    <tbody>
+      <% zaduzenja.forEach(function (zaduzenje) { %>
+        <tr>
+          <td><a href="/knjige/<%= zaduzenje.knjiga.id %>"><%= zaduzenje.knjiga.naslov %></a></td>
+          <td><%= zaduzenje.clan.ime %></td>
+          <td><%= zaduzenje.clan.email %></td>
+          <td><%= zaduzenje.zaduzeno %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include("../partials/podnozje") %>

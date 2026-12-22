@@ -10,6 +10,20 @@
   <p><strong>Žanr:</strong> <%= knjiga.zanr %></p>
 </section>
 
+<% if (zaduzenje && korisnik && zaduzenje.korisnik_id === korisnik.id) { %>
+  <p>Ovu knjigu ste vi zadužili. <a href="/zaduzenja/moja">Moja zaduženja</a></p>
+<% } else if (zaduzenje) { %>
+  <p>Knjiga je trenutno zadužena.</p>
+<% } else if (korisnik) { %>
+  <form method="POST" action="/zaduzenja" class="zaduzi">
+    <%# hidden: polje koje korisnik ne vidi, a forma ga pošalje %>
+    <input type="hidden" name="knjiga_id" value="<%= knjiga.id %>" />
+    <button type="submit" class="dugme">Zaduži</button>
+  </form>
+<% } else { %>
+  <p>Knjiga je slobodna. <a href="/prijava">Prijavite se</a> da je zadužite.</p>
+<% } %>
+
 <%# Skrivanje dugmadi je samo ljepši izgled. Prava zaštita je samoAdmin u rutama. %>
 <% if (korisnik && korisnik.uloga === "admin") { %>
 <div class="akcije">

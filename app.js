@@ -13,6 +13,7 @@ const apiKnjigeRouter = require("./routes/apiKnjige"); // JSON (API)
 const korisniciRouter = require("./routes/korisnici"); // prijava, registracija, odjava
 const autoriRouter = require("./routes/autori"); // HTML stranice za autore
 const apiAutoriRouter = require("./routes/apiAutori"); // JSON (API) za autore
+const zaduzenjaRouter = require("./routes/zaduzenja"); // zaduživanje knjiga
 
 // Bez tajne sesije nisu sigurne, pa aplikacija ne smije ni krenuti
 if (!process.env.TAJNA_SESIJE) {
@@ -52,6 +53,7 @@ app.use("/knjige", knjigeRouter); // stranice za ljude: HTML
 app.use("/api/knjige", apiKnjigeRouter); // podaci za programe: JSON
 app.use("/autori", autoriRouter);
 app.use("/api/autori", apiAutoriRouter);
+app.use("/zaduzenja", zaduzenjaRouter);
 
 // 404: nijedna ruta iznad nije odgovorila na ovu adresu
 app.use(function (req, res) {

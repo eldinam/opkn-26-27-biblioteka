@@ -1,7 +1,7 @@
 <%- include("partials/zaglavlje") %>
 
 <h1>Nemate pristup</h1>
-<p>Prijavljeni ste, ali ovu stranicu smije otvoriti samo administrator.</p>
+<p><%= locals.poruka || "Prijavljeni ste, ali ovu stranicu smije otvoriti samo administrator." %></p>
 <p><a href="/">← Nazad na početnu</a></p>
 
 <%- include("partials/podnozje") %>
