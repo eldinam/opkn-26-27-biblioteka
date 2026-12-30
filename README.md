@@ -50,7 +50,7 @@ npm install
 | V_05 | MVC: ko je za šta zadužen u kodu |
 | V_06 | Baza podataka i CRUD |
 | V_07 | Login: autentifikacija i autorizacija |
-| V_08 | Veze među tabelama, pretraga i filteri |
-| V_09 | Upload slika i fetch iz browsera |
-| V_10 | Konsultacije i ponavljanje |
+| V_08 | Veze među tabelama, pretraga i fetch |
+| V_09 | Upload slika i predaja projekta |
+| V_10 | Primjer ispita |
 | V_15 | Odbrana projekata |

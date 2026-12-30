@@ -10,51 +10,101 @@
 const slugify = require("slugify");
 const db = require("../db/db");
 
+// Početak svakog upita koji čita knjige: knjiga zajedno sa imenom autora iz druge tabele.
+//   LEFT JOIN ... ON   spoji knjigu sa autorom čiji je id jednak autor_id
+//   LEFT               zadrži i knjige bez autora (sa običnim JOIN bi nestale)
+//   COALESCE           ako ime ne postoji (NULL), uzmi drugi tekst
+//   AS autor           rezultat se zove "autor", pa se viewovi nisu morali mijenjati
+const KNJIGE_SA_AUTOROM = `
+  SELECT knjige.*, COALESCE(autori.ime, 'nepoznat autor') AS autor
+  FROM knjige
+  LEFT JOIN autori ON knjige.autor_id = autori.id
+`;
+
 // Sve knjige
 async function sve() {
-  return db.prepare("SELECT * FROM knjige ORDER BY id").all();
+  return db.prepare(KNJIGE_SA_AUTOROM + " ORDER BY knjige.id").all();
 }
 
 // Jedna knjiga po id-u. Ako ne postoji, vraća undefined.
 async function poId(id) {
-  return db.prepare("SELECT * FROM knjige WHERE id = ?").get(id);
+  return db.prepare(KNJIGE_SA_AUTOROM + " WHERE knjige.id = ?").get(id);
 }
 
-// Knjige izdate između dvije godine. Ako je granica null, ne gleda se.
-async function izPerioda(od, doGodine) {
-  let sql = "SELECT * FROM knjige WHERE 1 = 1"; // 1 = 1 je uvijek tačno, da možemo dodavati AND
+// Iz adrese (req.query) uzme samo filtere koje poznajemo. Prazan tekst znači da filter nije izabran.
+function procitajFiltere(upit) {
+  return {
+    trazi: String(upit.trazi || "").trim(),
+    autor: String(upit.autor || ""),
+    od: String(upit.od || ""),
+    do: String(upit.do || ""),
+    sort: String(upit.sort || "naslov"),
+  };
+}
+
+// Pretraga, filteri i sortiranje. Upit se gradi dio po dio, samo od filtera koji su izabrani.
+async function pretrazi(filteri) {
+  let sql = KNJIGE_SA_AUTOROM + " WHERE 1 = 1"; // 1 = 1 je uvijek tačno, da možemo dodavati AND
   const vrijednosti = [];
 
-  if (od !== null) {
-    sql = sql + " AND godina >= ?";
-    vrijednosti.push(od);
+  if (filteri.trazi !== "") {
+    // % znači "bilo šta": %most% nađe "most" bilo gdje u tekstu
+    sql = sql + " AND (knjige.naslov LIKE ? OR autori.ime LIKE ?)";
+    vrijednosti.push("%" + filteri.trazi + "%", "%" + filteri.trazi + "%");
   }
-  if (doGodine !== null) {
-    sql = sql + " AND godina <= ?";
-    vrijednosti.push(doGodine);
+  if (filteri.autor !== "") {
+    sql = sql + " AND knjige.autor_id = ?";
+    vrijednosti.push(Number(filteri.autor));
+  }
+  if (filteri.od !== "") {
+    sql = sql + " AND knjige.godina >= ?";
+    vrijednosti.push(Number(filteri.od));
+  }
+  if (filteri.do !== "") {
+    sql = sql + " AND knjige.godina <= ?";
+    vrijednosti.push(Number(filteri.do));
   }
 
-  return db.prepare(sql + " ORDER BY godina").all(vrijednosti);
+  // Ime kolone ne može biti upitnik (?). Zato korisnikov tekst samo poredimo,
+  // a u upit ide isključivo tekst koji smo mi napisali.
+  if (filteri.sort === "godina") {
+    sql = sql + " ORDER BY knjige.godina, knjige.naslov";
+  } else if (filteri.sort === "najnovije") {
+    sql = sql + " ORDER BY knjige.godina DESC, knjige.naslov";
+  } else if (filteri.sort === "autor") {
+    sql = sql + " ORDER BY autor, knjige.naslov";
+  } else {
+    sql = sql + " ORDER BY knjige.naslov";
+  }
+
+  return db.prepare(sql).all(vrijednosti);
 }
 
 // Knjige jednog žanra (bez obzira na velika i mala slova)
 async function poZanru(zanr) {
-  return db.prepare("SELECT * FROM knjige WHERE LOWER(zanr) = LOWER(?)").all(zanr);
+  return db.prepare(KNJIGE_SA_AUTOROM + " WHERE LOWER(knjige.zanr) = LOWER(?)").all(zanr);
 }
 
-// Knjige jednog autora, po imenu autora
-async function poAutoru(ime) {
-  return db.prepare("SELECT * FROM knjige WHERE autor = ? ORDER BY godina").all(ime);
+// Knjige jednog autora, po id-u autora
+async function poAutoru(autorId) {
+  return db
+    .prepare(KNJIGE_SA_AUTOROM + " WHERE knjige.autor_id = ? ORDER BY knjige.godina")
+    .all(autorId);
 }
 
 // Knjiga po slugu naslova, npr. "dervis-i-smrt". Slug je kolona u bazi.
 async function poSlugu(slug) {
-  return db.prepare("SELECT * FROM knjige WHERE slug = ?").get(slug);
+  return db.prepare(KNJIGE_SA_AUTOROM + " WHERE knjige.slug = ?").get(slug);
 }
 
-// Spisak autora bez ponavljanja. DISTINCT izbaci duplikate.
+// Imena autora koji imaju bar jednu knjigu. DISTINCT izbaci duplikate.
+// Ovdje je običan JOIN: knjige bez autora nas ne zanimaju.
 async function autori() {
-  const redovi = db.prepare("SELECT DISTINCT autor FROM knjige ORDER BY autor").all();
+  const redovi = db
+    .prepare(
+      "SELECT DISTINCT autori.ime AS autor FROM knjige JOIN autori ON knjige.autor_id = autori.id ORDER BY autori.ime"
+    )
+    .all();
   // redovi izgledaju ovako: [{ autor: "Ivo Andrić" }, ...], a nama treba samo ime
   return redovi.map(function (red) {
     return red.autor;
@@ -77,12 +127,12 @@ async function brojPoZanru() {
 
 // Nekoliko različitih nasumičnih knjiga
 async function nasumicne(broj) {
-  return db.prepare("SELECT * FROM knjige ORDER BY RANDOM() LIMIT ?").all(broj);
+  return db.prepare(KNJIGE_SA_AUTOROM + " ORDER BY RANDOM() LIMIT ?").all(broj);
 }
 
 // Jedna nasumična knjiga
 async function nasumicna() {
-  return db.prepare("SELECT * FROM knjige ORDER BY RANDOM() LIMIT 1").get();
+  return db.prepare(KNJIGE_SA_AUTOROM + " ORDER BY RANDOM() LIMIT 1").get();
 }
 
 // ---------- Upis, izmjena, brisanje ----------
@@ -92,7 +142,7 @@ async function nasumicna() {
 function procitaj(podaci) {
   return {
     naslov: String(podaci.naslov || "").trim(),
-    autor: String(podaci.autor || "").trim(),
+    autor_id: String(podaci.autor_id || "").trim(), // prazno ako autor nije poznat
     godina: String(podaci.godina || "").trim(),
     zanr: String(podaci.zanr || "").trim(),
   };
@@ -111,8 +161,12 @@ function provjeri(knjiga) {
     greske.naslov = "Naslov može imati najviše 200 znakova.";
   }
 
-  if (knjiga.autor === "") {
-    greske.autor = "Autor je obavezan.";
+  // Autor nije obavezan, ali ako je izabran, mora postojati u tabeli autori
+  if (knjiga.autor_id !== "") {
+    const autor = db.prepare("SELECT id FROM autori WHERE id = ?").get(Number(knjiga.autor_id));
+    if (!autor) {
+      greske.autor_id = "Izabrani autor ne postoji.";
+    }
   }
 
   if (!Number.isInteger(godina) || godina < 1 || godina > ovaGodina) {
@@ -142,12 +196,20 @@ function napraviSlug(naslov, id) {
   return slug;
 }
 
+// Prazan izbor autora u bazu ide kao null, a izabran kao broj
+function idAutora(knjiga) {
+  if (knjiga.autor_id === "") {
+    return null;
+  }
+  return Number(knjiga.autor_id);
+}
+
 // INSERT: doda knjigu i vrati njen novi id
 async function dodaj(knjiga) {
   const slug = napraviSlug(knjiga.naslov, 0);
   const rezultat = db
-    .prepare("INSERT INTO knjige (naslov, slug, autor, godina, zanr) VALUES (?, ?, ?, ?, ?)")
-    .run(knjiga.naslov, slug, knjiga.autor, Number(knjiga.godina), knjiga.zanr);
+    .prepare("INSERT INTO knjige (naslov, slug, autor_id, godina, zanr) VALUES (?, ?, ?, ?, ?)")
+    .run(knjiga.naslov, slug, idAutora(knjiga), Number(knjiga.godina), knjiga.zanr);
 
   return rezultat.lastInsertRowid; // id koji je baza dodijelila
 }
@@ -156,8 +218,8 @@ async function dodaj(knjiga) {
 async function izmijeni(id, knjiga) {
   const slug = napraviSlug(knjiga.naslov, id); // novi naslov znači i novi slug
   const rezultat = db
-    .prepare("UPDATE knjige SET naslov = ?, slug = ?, autor = ?, godina = ?, zanr = ? WHERE id = ?")
-    .run(knjiga.naslov, slug, knjiga.autor, Number(knjiga.godina), knjiga.zanr, id);
+    .prepare("UPDATE knjige SET naslov = ?, slug = ?, autor_id = ?, godina = ?, zanr = ? WHERE id = ?")
+    .run(knjiga.naslov, slug, idAutora(knjiga), Number(knjiga.godina), knjiga.zanr, id);
 
   return rezultat.changes > 0; // changes = broj izmijenjenih redova
 }
@@ -176,7 +238,8 @@ module.exports = {
   obrisi: obrisi,
   sve: sve,
   poId: poId,
-  izPerioda: izPerioda,
+  procitajFiltere: procitajFiltere,
+  pretrazi: pretrazi,
   poZanru: poZanru,
   poAutoru: poAutoru,
   poSlugu: poSlugu,

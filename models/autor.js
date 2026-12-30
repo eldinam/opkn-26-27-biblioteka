@@ -72,19 +72,11 @@ async function dodaj(autor) {
 
 // UPDATE: izmijeni autora. Vraća true ako je autor postojao.
 async function izmijeni(id, autor) {
-  const stari = await poId(id);
-  if (!stari) {
-    return false;
-  }
-
-  db.prepare("UPDATE autori SET ime = ?, rodjen = ?, umro = ?, opis = ? WHERE id = ?")
+  // Ime se mijenja samo ovdje. Knjige čuvaju autor_id, pa odmah prikazuju novo ime.
+  const rezultat = db
+    .prepare("UPDATE autori SET ime = ?, rodjen = ?, umro = ?, opis = ? WHERE id = ?")
     .run(autor.ime, Number(autor.rodjen), godinaSmrti(autor), autor.opis, id);
-
-  // Knjiga pamti autora po imenu, pa novo ime upisujemo i u njegove knjige.
-  // Kada u V_08 knjiga dobije autor_id, ovo više neće trebati.
-  db.prepare("UPDATE knjige SET autor = ? WHERE autor = ?").run(autor.ime, stari.ime);
-
-  return true;
+  return rezultat.changes > 0;
 }
 
 // DELETE: obriše autora. Vraća true ako je autor postojao.

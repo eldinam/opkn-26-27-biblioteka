@@ -79,7 +79,7 @@ async function obrisi(req, res, next) {
       return nemaAutora(req, res);
     }
 
-    const knjige = await Knjiga.poAutoru(autor.ime);
+    const knjige = await Knjiga.poAutoru(autor.id);
     if (knjige.length > 0) {
       // 409 Conflict: zahtjev je ispravan, ali se kosi sa stanjem u bazi
       return res.status(409).json({ greska: "Autor ima knjige i ne može se obrisati" });

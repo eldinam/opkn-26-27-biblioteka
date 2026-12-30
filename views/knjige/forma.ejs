@@ -14,8 +14,14 @@
 
   <label>
     Autor
-    <input type="text" name="autor" value="<%= knjiga.autor || '' %>" />
-    <% if (greske.autor) { %><span class="greska"><%= greske.autor %></span><% } %>
+    <%# U bazu ide value (id autora), a korisnik vidi ime %>
+    <select name="autor_id">
+      <option value="">nepoznat autor</option>
+      <% autori.forEach(function (autor) { %>
+        <option value="<%= autor.id %>" <% if (String(knjiga.autor_id) === String(autor.id)) { %>selected<% } %>><%= autor.ime %></option>
+      <% }) %>
+    </select>
+    <% if (greske.autor_id) { %><span class="greska"><%= greske.autor_id %></span><% } %>
   </label>
 
   <label>

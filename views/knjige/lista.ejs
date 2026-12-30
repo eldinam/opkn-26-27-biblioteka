@@ -6,26 +6,46 @@
   <p><a href="/knjige/nova" class="dugme">+ Nova knjiga</a></p>
 <% } %>
 
-<% if (knjige.length === 0) { %>
-  <p>U biblioteci trenutno nema knjiga.</p>
-<% } else { %>
-  <p>Ukupno: <%= knjige.length %></p>
+<%# method="GET": polja forme idu u adresu, npr. /knjige?trazi=most&autor=1&sort=godina %>
+<form method="GET" action="/knjige" id="pretraga" class="pretraga">
+  <input type="text" name="trazi" value="<%= filteri.trazi %>" placeholder="Naslov ili autor" autocomplete="off" />
 
-  <table class="tabela">
-    <thead>
-      <tr><th>Naslov</th><th>Autor</th><th>Godina</th><th>Žanr</th></tr>
-    </thead>
-    <tbody>
-      <% knjige.forEach((knjiga) => { %>
-        <tr>
-          <td><a href="/knjige/<%= knjiga.id %>"><%= knjiga.naslov %></a></td>
-          <td><%= knjiga.autor %></td>
-          <td><%= knjiga.godina %></td>
-          <td><%= knjiga.zanr %></td>
-        </tr>
-      <% }) %>
-    </tbody>
-  </table>
-<% } %>
+  <select name="autor">
+    <option value="">Svi autori</option>
+    <% autori.forEach(function (autor) { %>
+      <option value="<%= autor.id %>" <% if (filteri.autor === String(autor.id)) { %>selected<% } %>><%= autor.ime %></option>
+    <% }) %>
+  </select>
+
+  <select name="sort">
+    <option value="naslov" <% if (filteri.sort === "naslov") { %>selected<% } %>>Po naslovu</option>
+    <option value="autor" <% if (filteri.sort === "autor") { %>selected<% } %>>Po autoru</option>
+    <option value="godina" <% if (filteri.sort === "godina") { %>selected<% } %>>Najstarije prvo</option>
+    <option value="najnovije" <% if (filteri.sort === "najnovije") { %>selected<% } %>>Najnovije prvo</option>
+  </select>
+
+  <button type="submit" class="dugme">Traži</button>
+  <a href="/knjige">Poništi</a>
+</form>
+
+<p id="ukupno">Pronađeno knjiga: <%= knjige.length %></p>
+
+<table class="tabela">
+  <thead>
+    <tr><th>Naslov</th><th>Autor</th><th>Godina</th><th>Žanr</th></tr>
+  </thead>
+  <tbody id="knjige">
+    <% knjige.forEach(function (knjiga) { %>
+      <tr>
+        <td><a href="/knjige/<%= knjiga.id %>"><%= knjiga.naslov %></a></td>
+        <td><%= knjiga.autor %></td>
+        <td><%= knjiga.godina %></td>
+        <td><%= knjiga.zanr %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<script src="/javascripts/pretraga.js"></script>
 
 <%- include("../partials/podnozje") %>

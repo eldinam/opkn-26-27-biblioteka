@@ -1,6 +1,5 @@
 // Početni podaci za tabelu autori. Koristi ih samo seed skripta (db/seed.js).
-// Ime mora biti isto kao "autor" u data/knjige.js, jer po imenu tražimo knjige autora.
-// Prava veza (autor_id) dolazi sa bazom u V_08.
+// Redoslijed je bitan: autor_id u data/knjige.js je id iz ovog niza.
 const autori = [
   {
     id: 1,

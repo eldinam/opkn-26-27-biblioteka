@@ -268,3 +268,22 @@ a {
 .zaduzi {
   margin-bottom: 14px;
 }
+
+/* Pretraga i filteri iznad liste knjiga */
+.pretraga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.pretraga input,
+.pretraga select,
+.forma select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font: inherit;
+  background: #fff;
+}

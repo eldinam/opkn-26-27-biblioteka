@@ -3,26 +3,18 @@
 const Knjiga = require("../models/knjiga");
 const Zaduzenje = require("../models/zaduzenje");
 
-// GET /api/knjige, opciono ?od=1950&do=1970
+// GET /api/knjige, opciono sa filterima: ?trazi=most&autor=1&od=1950&do=1970&sort=godina
+// Ovu adresu poziva i pretraga.js iz browsera.
 async function sve(req, res, next) {
   try {
-    let od = null;
-    let doGodine = null; // "do" je rezervisana riječ u JS-u
-    if (req.query.od) {
-      od = Number(req.query.od);
-    }
-    if (req.query.do) {
-      doGodine = Number(req.query.do);
-    }
+    const filteri = Knjiga.procitajFiltere(req.query);
 
     // Provjera ulaza je posao kontrolera: model dobija samo ispravne podatke
-    if (Number.isNaN(od) || Number.isNaN(doGodine)) {
-      return res
-        .status(400)
-        .json({ greska: "Parametri od i do moraju biti brojevi" });
+    if (Number.isNaN(Number(filteri.od)) || Number.isNaN(Number(filteri.do))) {
+      return res.status(400).json({ greska: "Parametri od i do moraju biti brojevi" });
     }
 
-    const knjige = await Knjiga.izPerioda(od, doGodine);
+    const knjige = await Knjiga.pretrazi(filteri);
     res.json(knjige);
   } catch (greska) {
     next(greska);
@@ -135,7 +127,7 @@ async function poId(req, res, next) {
   }
 }
 
-// POST /api/knjige: JSON u tijelu zahtjeva, npr. { "naslov": "...", "autor": "...", "godina": 1980, "zanr": "roman" }
+// POST /api/knjige: JSON u tijelu zahtjeva, npr. { "naslov": "...", "autor_id": 1, "godina": 1980, "zanr": "roman" }
 async function dodaj(req, res, next) {
   try {
     const knjiga = Knjiga.procitaj(req.body);

@@ -15,23 +15,24 @@ const korisnici = require("../data/korisnici");
 const schema = fs.readFileSync(path.join(__dirname, "schema.sql"), "utf-8");
 db.exec(schema);
 
-// 2. Knjige: jedan INSERT po knjizi. Upitnici su mjesta za vrijednosti (parametri).
-const upisKnjige = db.prepare(
-  "INSERT INTO knjige (naslov, slug, autor, godina, zanr) VALUES (?, ?, ?, ?, ?)"
-);
-
-knjige.forEach(function (k) {
-  const slug = slugify(k.naslov, { lower: true, strict: true });
-  upisKnjige.run(k.naslov, slug, k.autor, k.godina, k.zanr);
-});
-
-// 3. Autori
+// 2. Autori: moraju biti prije knjiga, jer knjiga pokazuje na autora.
+// Upitnici su mjesta za vrijednosti (parametri).
 const upisAutora = db.prepare(
   "INSERT INTO autori (ime, rodjen, umro, opis) VALUES (?, ?, ?, ?)"
 );
 
 autori.forEach(function (a) {
   upisAutora.run(a.ime, a.rodjen, a.umro, a.opis);
+});
+
+// 3. Knjige: autor_id pokazuje na autora koji već postoji
+const upisKnjige = db.prepare(
+  "INSERT INTO knjige (naslov, slug, autor_id, godina, zanr) VALUES (?, ?, ?, ?, ?)"
+);
+
+knjige.forEach(function (k) {
+  const slug = slugify(k.naslov, { lower: true, strict: true });
+  upisKnjige.run(k.naslov, slug, k.autor_id, k.godina, k.zanr);
 });
 
 // 4. Korisnici: admin nastaje samo ovdje, jer se kroz registraciju dobije samo uloga clan

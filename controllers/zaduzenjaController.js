@@ -2,18 +2,12 @@
 // Sve rute su iza samoPrijavljeni ili samoAdmin, pa req.korisnik ovdje uvijek postoji.
 const Zaduzenje = require("../models/zaduzenje");
 const Knjiga = require("../models/knjiga");
-const Korisnik = require("../models/korisnik");
 
 // GET /zaduzenja/moja
 async function moja(req, res, next) {
   try {
     // Id uzimamo iz sesije, a ne iz adrese: tako svako vidi samo svoja zaduženja
     const zaduzenja = await Zaduzenje.zaKorisnika(req.korisnik.id);
-
-    // U zaduženju piše samo knjiga_id, pa za svako tražimo i knjigu
-    for (const zaduzenje of zaduzenja) {
-      zaduzenje.knjiga = await Knjiga.poId(zaduzenje.knjiga_id);
-    }
 
     res.render("zaduzenja/moja", {
       naslov: "Moja zaduženja",
@@ -28,11 +22,6 @@ async function moja(req, res, next) {
 async function aktivna(req, res, next) {
   try {
     const zaduzenja = await Zaduzenje.svaAktivna();
-
-    for (const zaduzenje of zaduzenja) {
-      zaduzenje.knjiga = await Knjiga.poId(zaduzenje.knjiga_id);
-      zaduzenje.clan = await Korisnik.poId(zaduzenje.korisnik_id);
-    }
 
     res.render("zaduzenja/aktivna", {
       naslov: "Aktivna zaduženja",

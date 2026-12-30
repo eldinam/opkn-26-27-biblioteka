@@ -1,11 +1,14 @@
 // Početni podaci za tabelu knjige. Koristi ih samo seed skripta (db/seed.js).
-// Aplikacija od V_06 čita knjige iz baze, ne iz ovog niza.
+// autor_id je id autora iz data/autori.js. null znači da autor nije poznat (narodna djela).
 const knjige = [
-  { id: 1, naslov: "Na Drini ćuprija", autor: "Ivo Andrić", godina: 1945, zanr: "roman" },
-  { id: 2, naslov: "Derviš i smrt", autor: "Meša Selimović", godina: 1966, zanr: "roman" },
-  { id: 3, naslov: "Prokleta avlija", autor: "Ivo Andrić", godina: 1954, zanr: "novela" },
-  { id: 4, naslov: "Tvrđava", autor: "Meša Selimović", godina: 1970, zanr: "roman" },
-  { id: 5, naslov: "Hasanaginica", autor: "narodna", godina: 1774, zanr: "balada" },
+  { naslov: "Na Drini ćuprija", autor_id: 1, godina: 1945, zanr: "roman" },
+  { naslov: "Derviš i smrt", autor_id: 2, godina: 1966, zanr: "roman" },
+  { naslov: "Prokleta avlija", autor_id: 1, godina: 1954, zanr: "novela" },
+  { naslov: "Tvrđava", autor_id: 2, godina: 1970, zanr: "roman" },
+  { naslov: "Hasanaginica", autor_id: null, godina: 1774, zanr: "balada" },
+  { naslov: "Kameni spavač", autor_id: 3, godina: 1966, zanr: "poezija" },
+  { naslov: "Travnička hronika", autor_id: 1, godina: 1945, zanr: "roman" },
+  { naslov: "Modra rijeka", autor_id: 3, godina: 1971, zanr: "poezija" },
 ];
 
 module.exports = knjige;

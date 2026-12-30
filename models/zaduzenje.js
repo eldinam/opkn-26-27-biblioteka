@@ -21,16 +21,31 @@ async function aktivnoZaKnjigu(knjigaId) {
     .get(knjigaId);
 }
 
-// Sva zaduženja jednog korisnika, najnovija prva
+// Sva zaduženja jednog korisnika, najnovija prva, zajedno sa naslovom knjige
 async function zaKorisnika(korisnikId) {
   return db
-    .prepare("SELECT * FROM zaduzenja WHERE korisnik_id = ? ORDER BY id DESC")
+    .prepare(`
+      SELECT zaduzenja.*, knjige.naslov
+      FROM zaduzenja
+      JOIN knjige ON zaduzenja.knjiga_id = knjige.id
+      WHERE zaduzenja.korisnik_id = ?
+      ORDER BY zaduzenja.id DESC
+    `)
     .all(korisnikId);
 }
 
-// Sva aktivna zaduženja, za admina (bonus)
+// Sva aktivna zaduženja, za admina. Dva JOIN-a: ko je zadužio i koju knjigu.
 async function svaAktivna() {
-  return db.prepare("SELECT * FROM zaduzenja WHERE vraceno IS NULL ORDER BY id").all();
+  return db
+    .prepare(`
+      SELECT zaduzenja.*, knjige.naslov, korisnici.ime, korisnici.email
+      FROM zaduzenja
+      JOIN knjige ON zaduzenja.knjiga_id = knjige.id
+      JOIN korisnici ON zaduzenja.korisnik_id = korisnici.id
+      WHERE zaduzenja.vraceno IS NULL
+      ORDER BY zaduzenja.id
+    `)
+    .all();
 }
 
 // INSERT: zaduži knjigu. Vraća false ako je knjiga već zadužena.

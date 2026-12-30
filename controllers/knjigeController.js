@@ -1,16 +1,20 @@
 // KONTROLER: stranice za knjige (HTML)
 const Knjiga = require("../models/knjiga");
 const Zaduzenje = require("../models/zaduzenje");
+const Autor = require("../models/autor");
 
-// GET /knjige
+// GET /knjige, opciono sa filterima: /knjige?trazi=most&autor=1&sort=godina
 async function lista(req, res, next) {
   try {
-    const knjige = await Knjiga.sve();
+    const filteri = Knjiga.procitajFiltere(req.query);
+    const knjige = await Knjiga.pretrazi(filteri);
 
     res.render("knjige/lista", {
       naslov: "Knjige",
       aktivna: "knjige",
       knjige: knjige,
+      filteri: filteri, // da forma zapamti šta je izabrano
+      autori: await Autor.svi(), // za padajuću listu
     });
   } catch (greska) {
     next(greska);
@@ -69,14 +73,19 @@ function nemaKnjige(req, res) {
 }
 
 // GET /knjige/nova: prazna forma
-async function nova(req, res) {
-  res.render("knjige/forma", {
-    naslov: "Nova knjiga",
-    aktivna: "knjige",
-    akcija: "/knjige", // kuda forma šalje podatke
-    knjiga: {},
-    greske: {},
-  });
+async function nova(req, res, next) {
+  try {
+    res.render("knjige/forma", {
+      naslov: "Nova knjiga",
+      aktivna: "knjige",
+      akcija: "/knjige", // kuda forma šalje podatke
+      knjiga: {},
+      greske: {},
+      autori: await Autor.svi(), // za padajuću listu
+    });
+  } catch (greska) {
+    next(greska);
+  }
 }
 
 // POST /knjige: podaci iz forme stižu u req.body
@@ -93,6 +102,7 @@ async function dodaj(req, res, next) {
         akcija: "/knjige",
         knjiga: knjiga,
         greske: greske,
+        autori: await Autor.svi(),
       });
     }
 
@@ -117,6 +127,7 @@ async function urediForma(req, res, next) {
       akcija: "/knjige/" + knjiga.id + "/izmijeni",
       knjiga: knjiga,
       greske: {},
+      autori: await Autor.svi(),
     });
   } catch (greska) {
     next(greska);
@@ -137,6 +148,7 @@ async function izmijeni(req, res, next) {
         akcija: "/knjige/" + id + "/izmijeni",
         knjiga: knjiga,
         greske: greske,
+        autori: await Autor.svi(),
       });
     }
 

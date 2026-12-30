@@ -1,0 +1,35 @@
+### Pretraga i veze (ekstenzija "REST Client" u VS Code-u). Server mora raditi.
+
+### 1. Pretraga po naslovu ili autoru
+GET http://localhost:3000/api/knjige?trazi=avlija
+
+### 2. Knjige jednog autora, najstarije prvo
+GET http://localhost:3000/api/knjige?autor=1&sort=godina
+
+### 3. Prijava kao admin
+POST http://localhost:3000/prijava
+Content-Type: application/x-www-form-urlencoded
+
+email=admin@biblioteka.ba&lozinka=admin12345
+
+### 4. Nova knjiga: šalje se autor_id, a odgovor sadrži i ime autora
+POST http://localhost:3000/api/knjige
+Content-Type: application/json
+
+{
+  "naslov": "Ostrvo",
+  "autor_id": 2,
+  "godina": 1974,
+  "zanr": "roman"
+}
+
+### 5. Autor koji ne postoji: 400
+POST http://localhost:3000/api/knjige
+Content-Type: application/json
+
+{
+  "naslov": "Bez autora",
+  "autor_id": 99,
+  "godina": 2000,
+  "zanr": "roman"
+}

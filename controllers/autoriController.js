@@ -35,7 +35,7 @@ async function detalji(req, res, next) {
       return nemaAutora(req, res);
     }
 
-    const knjige = await Knjiga.poAutoru(autor.ime);
+    const knjige = await Knjiga.poAutoru(autor.id);
 
     res.render("autori/detalji", {
       naslov: autor.ime,
@@ -138,7 +138,7 @@ async function potvrdaBrisanja(req, res, next) {
       return nemaAutora(req, res);
     }
 
-    const knjige = await Knjiga.poAutoru(autor.ime);
+    const knjige = await Knjiga.poAutoru(autor.id);
 
     res.render("autori/obrisi", {
       naslov: "Brisanje: " + autor.ime,
@@ -160,7 +160,7 @@ async function obrisi(req, res, next) {
     }
 
     // Provjera mora biti i ovdje: POST se može poslati i bez naše stranice
-    const knjige = await Knjiga.poAutoru(autor.ime);
+    const knjige = await Knjiga.poAutoru(autor.id);
     if (knjige.length > 0) {
       return res.status(409).render("autori/obrisi", {
         naslov: "Brisanje: " + autor.ime,

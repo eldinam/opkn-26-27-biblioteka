@@ -12,9 +12,9 @@
     <tbody>
       <% zaduzenja.forEach(function (zaduzenje) { %>
         <tr>
-          <td><a href="/knjige/<%= zaduzenje.knjiga.id %>"><%= zaduzenje.knjiga.naslov %></a></td>
-          <td><%= zaduzenje.clan.ime %></td>
-          <td><%= zaduzenje.clan.email %></td>
+          <td><a href="/knjige/<%= zaduzenje.knjiga_id %>"><%= zaduzenje.naslov %></a></td>
+          <td><%= zaduzenje.ime %></td>
+          <td><%= zaduzenje.email %></td>
           <td><%= zaduzenje.zaduzeno %></td>
         </tr>
       <% }) %>

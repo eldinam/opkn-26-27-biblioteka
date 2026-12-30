@@ -12,7 +12,7 @@
     <tbody>
       <% zaduzenja.forEach(function (zaduzenje) { %>
         <tr>
-          <td><a href="/knjige/<%= zaduzenje.knjiga.id %>"><%= zaduzenje.knjiga.naslov %></a></td>
+          <td><a href="/knjige/<%= zaduzenje.knjiga_id %>"><%= zaduzenje.naslov %></a></td>
           <td><%= zaduzenje.zaduzeno %></td>
           <td>
             <% if (zaduzenje.vraceno) { %>
